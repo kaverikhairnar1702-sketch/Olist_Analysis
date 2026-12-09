@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Olist Analytics</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root{--bg:#f5f7fb;--panel:#fff;--ink:#172033;--muted:#718096;--line:#e7ebf2;--blue:#3459e6;--nav:#111a2e}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+    .app{display:flex;min-height:100vh}.sidebar{width:230px;background:var(--nav);color:#dce4f4;padding:25px 16px;flex-shrink:0}
+    .brand{font-size:19px;font-weight:750;color:white;padding:0 12px 26px}.brand span{color:#91a8ff}
+    .nav-label{font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:#8290aa;padding:12px}
+    nav a{display:block;text-decoration:none;color:#b9c4d8;padding:10px 12px;border-radius:8px;margin:3px 0}
+    nav a:hover,nav a.active{background:#263452;color:#fff}
+    main{flex:1;min-width:0;padding:30px 34px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}
+    h1{font-size:25px;margin:0 0 4px}.subtitle{color:var(--muted)}.date{color:var(--muted);font-size:12px}
+    .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:20px 0}
+    .card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+    .metric-label{color:var(--muted);font-size:12px}.metric{font-size:25px;font-weight:750;margin-top:7px}.metric-note{font-size:11px;color:#23845b;margin-top:4px}
+    .panel{margin-bottom:18px}.panel h2{font-size:15px;margin:0 0 16px}.chart-wrap{height:270px}
+    .two{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+    table{width:100%;border-collapse:collapse;text-align:left}th{font-size:11px;color:var(--muted);font-weight:650;text-transform:uppercase;letter-spacing:.4px}
+    th,td{padding:12px 10px;border-bottom:1px solid var(--line)}td{font-size:13px}tbody tr:last-child td{border-bottom:0}
+    a.table-link{color:var(--blue);font-weight:650;text-decoration:none}.pill{display:inline-block;padding:3px 8px;border-radius:20px;background:#eef2ff;color:#4056bd;font-size:11px}
+    .muted{color:var(--muted)}.empty{padding:25px;text-align:center;color:var(--muted)}
+    .detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.detail-item{padding:12px;background:#f8f9fc;border-radius:8px}.detail-item small{display:block;color:var(--muted);margin-bottom:4px}
+    .back{display:inline-block;color:var(--blue);text-decoration:none;margin-bottom:14px}
+    @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+    @media(max-width:650px){.app{display:block}.sidebar{width:100%;padding:14px}.brand{padding:0 8px 10px}nav{display:flex;overflow:auto;gap:4px}nav a{white-space:nowrap}.nav-label{display:none}main{padding:22px 14px}.grid{grid-template-columns:1fr 1fr}.detail-grid{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">olist<span>.</span> analytics</div>
+    <div class="nav-label">Workspace</div>
+    <nav>
+      <a href="#/">Overview</a><a href="#/sales">Sales</a><a href="#/customers">Customers</a>
+      <a href="#/orders/ORD-5001">Order detail</a><a href="#/delivery">Delivery</a>
+      <a href="#/payments">Payments</a><a href="#/pipeline">Pipeline</a>
+    </nav>
+  </aside>
+  <main>
+    <div class="top"><div><h1 id="page-title">Overview</h1><div class="subtitle" id="page-subtitle">Sales and operations at a glance</div></div><div class="date">Mock data · Updated Dec 9, 2026</div></div>
+    <section id="content"><div class="empty">Loading dashboard…</div></section>
+  </main>
+</div>
+<script>
+const files = ['monthly-sales','customers','orders','delivery','payments','pipeline'];
+let db = {};
+const money = n => new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(Number(n||0));
+const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const el = (tag,attrs={},children='') => `<${tag} ${Object.entries(attrs).map(([k,v])=>`${k}="${esc(v)}"`).join(' ')}>${children}</${tag}>`;
+function table(headers, rows){return `<div style="overflow:auto"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.join(''):`<tr><td colspan="${headers.length}" class="empty">No records found</td></tr>`}</tbody></table></div>`}
+function status(s){return `<span class="pill">${esc(s)}</span>`}
+function metric(label,value,note=''){return `<div class="card"><div class="metric-label">${label}</div><div class="metric">${value}</div><div class="metric-note">${note}</div></div>`}
+function setPage(title,subtitle,html){document.title=title+' · Olist Analytics';document.getElementById('page-title').textContent=title;document.getElementById('page-subtitle').textContent=subtitle;document.getElementById('content').innerHTML=html;document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.getAttribute('href')===location.hash));}
+function chart(canvasId,labels,values,label='Revenue',type='line'){
+  const canvas=document.getElementById(canvasId); if(!canvas||!window.Chart)return;
+  new Chart(canvas,{type,data:{labels,datasets:[{label,data:values,borderColor:'#3459e6',backgroundColor:type==='bar'?'#8fa3ff':'rgba(52,89,230,.12)',fill:type==='line',tension:.35,borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,grid:{color:'#edf0f5'}},x:{grid:{display:false}}}}});
+}
+function dashboard(){
+ const sales=db['monthly-sales'].data, orders=db.orders.data, customers=db.customers.data;
+ const revenue=sales.reduce((a,x)=>a+x.revenue,0), count=orders.length, avg=revenue/(sales.reduce((a,x)=>a+x.orders,0)||1);
+ setPage('Overview','Sales and operations at a glance',`
+ <div class="grid">${metric('Revenue (last 6 months)',money(revenue),'Across all monthly sales')}
+ ${metric('Orders in sample',count,'Latest order records')}
+ ${metric('Customers',customers.length,'Customer records')}
+ ${metric('Average order value',money(avg),'Based on monthly totals')}</div>
+ <div class="two"><div class="panel"><h2>Monthly revenue</h2><div class="chart-wrap"><canvas id="overview-chart"></canvas></div></div>
+ <div class="panel"><h2>Recent orders</h2>${table(['Order','Customer','Date','Status','Total'],orders.slice(0,5).map(o=>{let c=customers.find(x=>x.id===o.customer_id);return `<tr><td><a class="table-link" href="#/orders/${o.id}">${o.id}</a></td><td>${esc(c?.name||o.customer_id)}</td><td>${o.order_date}</td><td>${status(o.status)}</td><td>${money(o.total)}</td></tr>`}))}</div></div>`);
+ chart('overview-chart',sales.map(x=>x.order_month),sales.map(x=>x.revenue));
+}
+function salesPage(){
+ const d=db['monthly-sales'].data;
+ setPage('Sales','Monthly order volume and revenue',`<div class="grid">${metric('Total revenue',money(d.reduce((a,x)=>a+x.revenue,0)),'Six-month sample')}${metric('Total orders',d.reduce((a,x)=>a+x.orders,0),'Six-month sample')}${metric('Best month',d.reduce((a,x)=>x.revenue>a.revenue?x:a,d[0]).order_month,'Highest revenue')}${metric('Average monthly revenue',money(d.reduce((a,x)=>a+x.revenue,0)/d.length),'Across six months')}</div>
+ <div class="panel"><h2>Revenue by month</h2><div class="chart-wrap"><canvas id="sales-chart"></canvas></div></div>
+ <div class="panel"><h2>Monthly breakdown</h2>${table(['Month','Orders','Revenue','Average order value'],d.map(x=>`<tr><td>${x.order_month}</td><td>${x.orders.toLocaleString()}</td><td>${money(x.revenue)}</td><td>${money(x.revenue/x.orders)}</td></tr>`))}</div>`);
+ chart('sales-chart',d.map(x=>x.order_month),d.map(x=>x.revenue));
+}
+function customersPage(){
+ const rows=db.customers.data.map(c=>`<tr><td><a class="table-link" href="#/customers/${c.id}">${esc(c.name)}</a><div class="muted">${c.id}</div></td><td>${esc(c.city)}, ${esc(c.state)}</td><td>${c.orders}</td><td>${money(c.total_spent)}</td><td>${status(c.segment)}</td></tr>`);
+ setPage('Customers','Customer directory and value',`<div class="grid">${metric('Customers',db.customers.data.length,'In sample')}${metric('Customer revenue',money(db.customers.data.reduce((a,c)=>a+c.total_spent,0)),'Lifetime value total')}${metric('Average spend',money(db.customers.data.reduce((a,c)=>a+c.total_spent,0)/db.customers.data.length),'Per customer')}${metric('Loyal customers',db.customers.data.filter(c=>c.segment==='Loyal').length,'Repeat high-value buyers')}</div><div class="panel"><h2>All customers</h2>${table(['Customer','Location','Orders','Total spent','Segment'],rows)}</div>`);
+}
+function customerDetail(id){
+ const c=db.customers.data.find(x=>x.id===id); if(!c)return notFound('Customer',id);
+ const orders=db.orders.data.filter(o=>o.customer_id===id);
+ setPage(c.name,'Customer profile · '+c.id,`<a class="back" href="#/customers">← Back to customers</a><div class="panel"><h2>Customer information</h2><div class="detail-grid">${[['Customer ID',c.id],['Name',c.name],['Email',c.email],['Location',c.city+', '+c.state],['Segment',c.segment],['Lifetime spend',money(c.total_spent)],['Order count',c.orders]].map(([k,v])=>`<div class="detail-item"><small>${k}</small><strong>${esc(v)}</strong></div>`).join('')}</div></div><div class="panel"><h2>Orders by this customer</h2>${table(['Order','Date','Status','Items','Total'],orders.map(o=>`<tr><td><a class="table-link" href="#/orders/${o.id}">${o.id}</a></td><td>${o.order_date}</td><td>${status(o.status)}</td><td>${o.items}</td><td>${money(o.total)}</td></tr>`))}</div>`);
+}
+function orderDetail(id){
+ const o=db.orders.data.find(x=>x.id===id); if(!o)return notFound('Order',id);
+ const c=db.customers.data.find(x=>x.id===o.customer_id), p=db.payments.data.find(x=>x.id===o.payment_id), d=db.delivery.data.find(x=>x.id===o.delivery_id);
+ setPage('Order '+id,'Order details and linked records',`<a class="back" href="#/">← Back to overview</a><div class="panel"><h2>Order summary</h2><div class="detail-grid">${[['Order ID',o.id],['Order date',o.order_date],['Status',o.status],['Customer',c?.name||o.customer_id],['Items',o.items],['Subtotal',money(o.subtotal)],['Freight',money(o.freight)],['Total',money(o.total)]].map(([k,v])=>`<div class="detail-item"><small>${k}</small><strong>${esc(v)}</strong></div>`).join('')}</div></div>
+ <div class="two"><div class="panel"><h2>Customer</h2><p><a class="table-link" href="#/customers/${o.customer_id}">${esc(c?.name||o.customer_id)}</a></p><p class="muted">${esc(c?.email||'')}</p></div><div class="panel"><h2>Payment and delivery</h2><p>Payment: <a class="table-link" href="#/payments">${esc(p?.id||'Not found')}</a> · ${status(p?.status||'Unknown')}</p><p>Delivery: ${esc(d?.id||'Not found')} · ${status(d?.status||'Unknown')}</p></div></div>`);
+}
+function deliveryPage(){
+ setPage('Delivery','Shipment tracking and delivery performance',`<div class="grid">${metric('Shipments',db.delivery.data.length,'All delivery records')}${metric('Delivered',db.delivery.data.filter(x=>x.status==='Delivered').length,'Completed')}${metric('In transit',db.delivery.data.filter(x=>x.status==='In transit').length,'On the way')}${metric('Late deliveries',db.delivery.data.filter(x=>x.delay_days>0).length,'Delivered after estimate')}</div><div class="panel"><h2>Delivery records</h2>${table(['Delivery','Order','Carrier','Estimated','Delivered','Status','Delay'],db.delivery.data.map(d=>`<tr><td>${d.id}</td><td><a class="table-link" href="#/orders/${d.order_id}">${d.order_id}</a></td><td>${esc(d.carrier)}</td><td>${d.estimated_date||'—'}</td><td>${d.delivered_date||'—'}</td><td>${status(d.status)}</td><td>${d.delay_days} days</td></tr>`))}</div>`);
+}
+function paymentsPage(){
+ setPage('Payments','Payment methods, amounts and status',`<div class="grid">${metric('Payment volume',money(db.payments.data.reduce((a,p)=>a+p.amount,0)),'All payment records')}${metric('Paid',db.payments.data.filter(p=>p.status==='Paid').length,'Successful payments')}${metric('Pending',db.payments.data.filter(p=>p.status==='Pending').length,'Awaiting settlement')}${metric('Refunded',db.payments.data.filter(p=>p.status==='Refunded').length,'Refund records')}</div><div class="panel"><h2>Payment transactions</h2>${table(['Payment','Order','Method','Installments','Amount','Status','Paid date'],db.payments.data.map(p=>`<tr><td>${p.id}</td><td><a class="table-link" href="#/orders/${p.order_id}">${p.order_id}</a></td><td>${esc(p.method)}</td><td>${p.installments}</td><td>${money(p.amount)}</td><td>${status(p.status)}</td><td>${p.paid_date||'—'}</td></tr>`))}</div>`);
+}
+function pipelinePage(){
+ const stages=['Lead','Qualified','Proposal','Negotiation','Won'];
+ setPage('Pipeline','Sales opportunities by stage',`<div class="grid">${metric('Open pipeline',money(db.pipeline.data.filter(x=>x.stage!=='Won').reduce((a,x)=>a+x.value,0)),'Excludes won deals')}${metric('Opportunities',db.pipeline.data.length,'All deals')}${metric('Won',db.pipeline.data.filter(x=>x.stage==='Won').length,'Closed won')}${metric('Weighted value',money(db.pipeline.data.reduce((a,x)=>a+x.value*x.probability/100,0)),'Value × probability')}</div><div class="panel"><h2>Pipeline by stage</h2><div class="chart-wrap"><canvas id="pipeline-chart"></canvas></div></div><div class="panel"><h2>Opportunities</h2>${table(['Deal','Account','Owner','Stage','Value','Probability','Expected close','Next step'],db.pipeline.data.map(x=>`<tr><td>${x.id}</td><td>${esc(x.customer)}</td><td>${esc(x.owner)}</td><td>${status(x.stage)}</td><td>${money(x.value)}</td><td>${x.probability}%</td><td>${x.expected_close}</td><td>${esc(x.next_step)}</td></tr>`))}</div>`);
+ const totals=stages.map(s=>db.pipeline.data.filter(x=>x.stage===s).reduce((a,x)=>a+x.value,0)); chart('pipeline-chart',stages,totals,'Pipeline value','bar');
+}
+function notFound(type,id){setPage(type+' not found','No matching record',`<div class="panel empty">No ${type.toLowerCase()} found with ID <strong>${esc(id)}</strong>.</div>`)}
+function route(){
+ const parts=decodeURIComponent(location.hash.replace(/^#\/?/,'')).split('/').filter(Boolean);
+ if(!parts.length) return dashboard();
+ switch(parts[0]){
+ case 'sales': return salesPage();
+ case 'customers': return parts[1]?customerDetail(parts[1]):customersPage();
+ case 'orders': return parts[1]?orderDetail(parts[1]):setPage('Orders','Order directory',table(['Order','Date','Status','Total'],db.orders.data.map(o=>`<tr><td><a class="table-link" href="#/orders/${o.id}">${o.id}</a></td><td>${o.order_date}</td><td>${status(o.status)}</td><td>${money(o.total)}</td></tr>`)));
+ case 'delivery': return deliveryPage();
+ case 'payments': return paymentsPage();
+ case 'pipeline': return pipelinePage();
+ default: return dashboard();
+ }
+}
+Promise.all(files.map(f=>fetch(`mock/${f}.json`).then(r=>{if(!r.ok)throw new Error(`Could not load mock/${f}.json`);return r.json()})))
+.then(results=>{files.forEach((f,i)=>db[f]=results[i]);window.addEventListener('hashchange',route);route();})
+.catch(err=>{document.getElementById('content').innerHTML=`<div class="panel"><strong>Could not load dashboard data.</strong><p>${esc(err.message)}</p><p>Run a local web server from the <code>web</code> folder, for example <code>python -m http.server 8000</code>.</p></div>`;});
+</script>
+</body>
+</html>

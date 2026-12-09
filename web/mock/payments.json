@@ -1,0 +1,72 @@
+{
+  "data": [
+    {
+      "id": "PAY-7001",
+      "order_id": "ORD-5001",
+      "method": "Credit card",
+      "installments": 2,
+      "amount": 161.4,
+      "status": "Paid",
+      "paid_date": "2026-12-08"
+    },
+    {
+      "id": "PAY-7002",
+      "order_id": "ORD-5002",
+      "method": "Pix",
+      "installments": 1,
+      "amount": 101.9,
+      "status": "Paid",
+      "paid_date": "2026-12-07"
+    },
+    {
+      "id": "PAY-7003",
+      "order_id": "ORD-5003",
+      "method": "Credit card",
+      "installments": 1,
+      "amount": 89.5,
+      "status": "Pending",
+      "paid_date": null
+    },
+    {
+      "id": "PAY-7004",
+      "order_id": "ORD-5004",
+      "method": "Debit card",
+      "installments": 1,
+      "amount": 257.5,
+      "status": "Paid",
+      "paid_date": "2026-12-05"
+    },
+    {
+      "id": "PAY-7005",
+      "order_id": "ORD-5005",
+      "method": "Boleto",
+      "installments": 1,
+      "amount": 134.0,
+      "status": "Refunded",
+      "paid_date": "2026-12-04"
+    },
+    {
+      "id": "PAY-7006",
+      "order_id": "ORD-5006",
+      "method": "Credit card",
+      "installments": 3,
+      "amount": 219.5,
+      "status": "Paid",
+      "paid_date": "2026-12-03"
+    },
+    {
+      "id": "PAY-7007",
+      "order_id": "ORD-5007",
+      "method": "Pix",
+      "installments": 1,
+      "amount": 335.0,
+      "status": "Paid",
+      "paid_date": "2026-12-02"
+    }
+  ],
+  "meta": {
+    "last_updated": "2026-12-09T08:30:00Z",
+    "filters": {},
+    "ignored_filters": []
+  }
+}

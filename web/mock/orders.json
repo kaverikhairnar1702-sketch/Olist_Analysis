@@ -1,0 +1,93 @@
+{
+  "data": [
+    {
+      "id": "ORD-5001",
+      "customer_id": "CUST-1001",
+      "order_date": "2026-12-08",
+      "status": "Delivered",
+      "items": 3,
+      "subtotal": 142.5,
+      "freight": 18.9,
+      "total": 161.4,
+      "payment_id": "PAY-7001",
+      "delivery_id": "DEL-9001"
+    },
+    {
+      "id": "ORD-5002",
+      "customer_id": "CUST-1002",
+      "order_date": "2026-12-07",
+      "status": "Shipped",
+      "items": 1,
+      "subtotal": 89.9,
+      "freight": 12.0,
+      "total": 101.9,
+      "payment_id": "PAY-7002",
+      "delivery_id": "DEL-9002"
+    },
+    {
+      "id": "ORD-5003",
+      "customer_id": "CUST-1003",
+      "order_date": "2026-12-06",
+      "status": "Processing",
+      "items": 2,
+      "subtotal": 74.5,
+      "freight": 15.0,
+      "total": 89.5,
+      "payment_id": "PAY-7003",
+      "delivery_id": "DEL-9003"
+    },
+    {
+      "id": "ORD-5004",
+      "customer_id": "CUST-1004",
+      "order_date": "2026-12-05",
+      "status": "Delivered",
+      "items": 4,
+      "subtotal": 235.0,
+      "freight": 22.5,
+      "total": 257.5,
+      "payment_id": "PAY-7004",
+      "delivery_id": "DEL-9004"
+    },
+    {
+      "id": "ORD-5005",
+      "customer_id": "CUST-1005",
+      "order_date": "2026-12-04",
+      "status": "Cancelled",
+      "items": 1,
+      "subtotal": 120.0,
+      "freight": 14.0,
+      "total": 134.0,
+      "payment_id": "PAY-7005",
+      "delivery_id": "DEL-9005"
+    },
+    {
+      "id": "ORD-5006",
+      "customer_id": "CUST-1001",
+      "order_date": "2026-12-03",
+      "status": "Delivered",
+      "items": 2,
+      "subtotal": 198.0,
+      "freight": 21.5,
+      "total": 219.5,
+      "payment_id": "PAY-7006",
+      "delivery_id": "DEL-9006"
+    },
+    {
+      "id": "ORD-5007",
+      "customer_id": "CUST-1004",
+      "order_date": "2026-12-02",
+      "status": "Shipped",
+      "items": 2,
+      "subtotal": 310.0,
+      "freight": 25.0,
+      "total": 335.0,
+      "payment_id": "PAY-7007",
+      "delivery_id": "DEL-9007"
+    }
+  ],
+  "meta": {
+    "last_updated": "2026-12-09T08:30:00Z",
+    "filters": {},
+    "ignored_filters": []
+  }
+}

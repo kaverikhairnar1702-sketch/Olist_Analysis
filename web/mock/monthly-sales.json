@@ -1,0 +1,39 @@
+{
+  "data": [
+    {
+      "order_month": "2026-07",
+      "orders": 184,
+      "revenue": 28450.75
+    },
+    {
+      "order_month": "2026-08",
+      "orders": 213,
+      "revenue": 33120.4
+    },
+    {
+      "order_month": "2026-09",
+      "orders": 196,
+      "revenue": 30780.2
+    },
+    {
+      "order_month": "2026-10",
+      "orders": 248,
+      "revenue": 39840.9
+    },
+    {
+      "order_month": "2026-11",
+      "orders": 271,
+      "revenue": 44210.6
+    },
+    {
+      "order_month": "2026-12",
+      "orders": 296,
+      "revenue": 48650.25
+    }
+  ],
+  "meta": {
+    "last_updated": "2026-12-09T08:30:00Z",
+    "filters": {},
+    "ignored_filters": []
+  }
+}

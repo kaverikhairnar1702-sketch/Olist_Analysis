@@ -1,0 +1,59 @@
+{
+  "data": [
+    {
+      "id": "CUST-1001",
+      "name": "Ana Silva",
+      "city": "São Paulo",
+      "state": "SP",
+      "email": "ana.silva@example.com",
+      "orders": 4,
+      "total_spent": 642.8,
+      "segment": "Loyal"
+    },
+    {
+      "id": "CUST-1002",
+      "name": "Bruno Costa",
+      "city": "Rio de Janeiro",
+      "state": "RJ",
+      "email": "bruno.costa@example.com",
+      "orders": 2,
+      "total_spent": 219.9,
+      "segment": "Returning"
+    },
+    {
+      "id": "CUST-1003",
+      "name": "Camila Santos",
+      "city": "Belo Horizonte",
+      "state": "MG",
+      "email": "camila.santos@example.com",
+      "orders": 1,
+      "total_spent": 89.5,
+      "segment": "New"
+    },
+    {
+      "id": "CUST-1004",
+      "name": "Diego Oliveira",
+      "city": "Curitiba",
+      "state": "PR",
+      "email": "diego.oliveira@example.com",
+      "orders": 5,
+      "total_spent": 918.4,
+      "segment": "Loyal"
+    },
+    {
+      "id": "CUST-1005",
+      "name": "Eduarda Lima",
+      "city": "Salvador",
+      "state": "BA",
+      "email": "eduarda.lima@example.com",
+      "orders": 3,
+      "total_spent": 410.0,
+      "segment": "Returning"
+    }
+  ],
+  "meta": {
+    "last_updated": "2026-12-09T08:30:00Z",
+    "filters": {},
+    "ignored_filters": []
+  }
+}

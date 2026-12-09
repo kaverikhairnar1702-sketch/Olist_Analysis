@@ -1,0 +1,79 @@
+{
+  "data": [
+    {
+      "id": "DEL-9001",
+      "order_id": "ORD-5001",
+      "carrier": "Correios",
+      "shipped_date": "2026-12-02",
+      "estimated_date": "2026-12-08",
+      "delivered_date": "2026-12-07",
+      "status": "Delivered",
+      "delay_days": 0
+    },
+    {
+      "id": "DEL-9002",
+      "order_id": "ORD-5002",
+      "carrier": "Jadlog",
+      "shipped_date": "2026-12-08",
+      "estimated_date": "2026-12-12",
+      "delivered_date": null,
+      "status": "In transit",
+      "delay_days": 0
+    },
+    {
+      "id": "DEL-9003",
+      "order_id": "ORD-5003",
+      "carrier": "Loggi",
+      "shipped_date": null,
+      "estimated_date": "2026-12-14",
+      "delivered_date": null,
+      "status": "Preparing",
+      "delay_days": 0
+    },
+    {
+      "id": "DEL-9004",
+      "order_id": "ORD-5004",
+      "carrier": "Correios",
+      "shipped_date": "2026-11-29",
+      "estimated_date": "2026-12-05",
+      "delivered_date": "2026-12-04",
+      "status": "Delivered",
+      "delay_days": 0
+    },
+    {
+      "id": "DEL-9005",
+      "order_id": "ORD-5005",
+      "carrier": "Jadlog",
+      "shipped_date": null,
+      "estimated_date": null,
+      "delivered_date": null,
+      "status": "Cancelled",
+      "delay_days": 0
+    },
+    {
+      "id": "DEL-9006",
+      "order_id": "ORD-5006",
+      "carrier": "Loggi",
+      "shipped_date": "2026-11-28",
+      "estimated_date": "2026-12-03",
+      "delivered_date": "2026-12-05",
+      "status": "Delivered",
+      "delay_days": 2
+    },
+    {
+      "id": "DEL-9007",
+      "order_id": "ORD-5007",
+      "carrier": "Correios",
+      "shipped_date": "2026-12-06",
+      "estimated_date": "2026-12-11",
+      "delivered_date": null,
+      "status": "In transit",
+      "delay_days": 0
+    }
+  ],
+  "meta": {
+    "last_updated": "2026-12-09T08:30:00Z",
+    "filters": {},
+    "ignored_filters": []
+  }
+}

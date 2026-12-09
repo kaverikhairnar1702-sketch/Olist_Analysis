@@ -1,0 +1,59 @@
+{
+  "data": [
+    {
+      "id": "DEAL-3001",
+      "customer": "Mercado Central",
+      "owner": "Mariana",
+      "stage": "Qualified",
+      "value": 12500,
+      "probability": 60,
+      "expected_close": "2026-12-18",
+      "next_step": "Send proposal"
+    },
+    {
+      "id": "DEAL-3002",
+      "customer": "Casa Nova",
+      "owner": "Rafael",
+      "stage": "Proposal",
+      "value": 8400,
+      "probability": 75,
+      "expected_close": "2026-12-15",
+      "next_step": "Follow up on proposal"
+    },
+    {
+      "id": "DEAL-3003",
+      "customer": "Oficina Sul",
+      "owner": "Mariana",
+      "stage": "Lead",
+      "value": 5200,
+      "probability": 20,
+      "expected_close": "2027-01-08",
+      "next_step": "Schedule discovery call"
+    },
+    {
+      "id": "DEAL-3004",
+      "customer": "Atacado Lima",
+      "owner": "João",
+      "stage": "Negotiation",
+      "value": 18900,
+      "probability": 85,
+      "expected_close": "2026-12-20",
+      "next_step": "Confirm final terms"
+    },
+    {
+      "id": "DEAL-3005",
+      "customer": "Ponto Verde",
+      "owner": "Rafael",
+      "stage": "Won",
+      "value": 6700,
+      "probability": 100,
+      "expected_close": "2026-12-02",
+      "next_step": "Onboarding"
+    }
+  ],
+  "meta": {
+    "last_updated": "2026-12-09T08:30:00Z",
+    "filters": {},
+    "ignored_filters": []
+  }
+}
